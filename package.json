@@ -1,0 +1,25 @@
+{
+  "name": "primetrade-backend-intern-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recruiter-ready full-stack assignment with REST APIs, JWT auth, role-based access, Swagger docs, and a React UI.",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @primetrade/api\" \"npm run dev -w @primetrade/web\"",
+    "dev:api": "npm run dev -w @primetrade/api",
+    "dev:web": "npm run dev -w @primetrade/web",
+    "build": "npm run build -w @primetrade/api && npm run build -w @primetrade/web",
+    "prisma:generate": "npm run prisma:generate -w @primetrade/api",
+    "prisma:migrate": "npm run prisma:migrate -w @primetrade/api",
+    "db:seed": "npm run db:seed -w @primetrade/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
